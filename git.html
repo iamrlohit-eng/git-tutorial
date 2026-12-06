@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Management with Git -- BCS308C</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" type="image/png" href="./Icons/Fz5Sep2015%20(25)%20(2)Trans.ico" />
+    <script src="./script.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <meta name="description" content="Lab Manual for Project Management with Git -- BCS308C" />
+    <meta name="keywords" content="Git, version control, lab manual, BCS308C" />
+    <meta name="author" content="Lohith Raj R" />
+    <script src="./boids.js" defer></script>
+
+</head>
+
+<body>
+
+    <canvas id="boids-canvas"></canvas>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="container">
+            <p class="nav-links"><a href="./git.html">&larr; Back to Home</a></p>
+            <div id="last-updated"></div>
+            <h1>Project Management with Git</h1>
+            <p style="font-size: 1.1rem; opacity: 0.7;">BCS308C &nbsp;|&nbsp; Semester III &nbsp;</p>
+            <div
+                style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">
+                <span><i class="fa-regular fa-clock"></i> 0:0:2 (L:T:P) </span>
+                <span><i class="fa-regular fa-file-lines"></i> CIE: 50 &nbsp;|&nbsp; SEE: 50 </span>
+                <span><i class="fa-regular fa-hourglass"></i> 14 Hours </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ====== COURSE LEARNING OBJECTIVES ====== -->
+        <div class="card">
+            <h2><i class="fa fa-bullseye" aria-hidden="true"></i> Course Learning Objectives</h2>
+            <p>Upon completion of this course, students will be able to:</p>
+            <ul class="clo-grid">
+                <li><strong>CLO1</strong> -- Grasp the core concepts and workflows of version control systems like
+                    Git .</li>
+                <li><strong>CLO2</strong> -- Use Git commands to handle code repositories, including staging,
+                    committing, branching, and merging .</li>
+                <li><strong>CLO3</strong> -- Work with remote repositories by cloning, pushing, pulling, and
+                    rebasing .</li>
+                <li><strong>CLO4</strong> -- Apply tools like tagging, stashing, and cherry-picking for advanced
+                    tasks .</li>
+                <li><strong>CLO5</strong> -- Review and adjust Git history for debugging, auditing, or undoing
+                    changes .</li>
+            </ul>
+        </div>
+
+        <!-- ====== INSTRUCTIONS ====== -->
+        <div class="card">
+            <h2><i class="fa fa-info-circle" aria-hidden="true"></i> Lab Instructions / Rules</h2>
+
+            <ul>
+                <li>
+                    Attendance is mandatory. Internal assessment and record marks are awarded in accordance with the
+                    college attendance policy.
+                </li>
+
+                <li>
+                    Bring your observation record for every lab session. Record your assigned system number and maintain
+                    your GitHub username securely.
+                </li>
+
+                <li>
+                    Save your work frequently and maintain backups in a folder named using your USN.
+                </li>
+
+                <li>
+                    Write clean, well-structured, and properly documented code. Add code comments when required
+                </li>
+
+                <li>
+                    Use a <strong>test repository</strong> to experiment with Git commands before applying changes to
+                    your assignment repository.
+                </li>
+
+                <li>
+                    Write meaningful commit messages, use feature branches whenever appropriate, and always fetch/pull
+                    the latest changes before pushing to a shared repository.
+                </li>
+
+                <li>
+                    Do not modify system settings, install unauthorized software, or access another student's files or
+                    GitHub account.
+                </li>
+
+                <li>
+                    Complete the assigned experiment during the scheduled lab session and submit the required files
+                    before the deadline.
+                </li>
+            </ul>
+
+            <div class="note-box">
+                <i class="fa-regular fa-lightbulb"></i>
+                <strong>Note:</strong> Modern Git repositories use <span class="inline-code">main</span> as the default
+                branch instead of
+                <span class="inline-code">master</span>. Update the your commands if required.
+            </div>
+        </div>
+
+
+        <!-- ---- Git Basics ---- -->
+        <div class="card">
+            <h2><i class="fa-brands fa-git-alt" style="color: var(--accent, #6c8cff); margin-right: 0.5rem;"></i>What is
+                Git?</h2>
+            <p>
+                <strong>Git</strong> is a distributed version control system created by Linus Torvalds in 2005. It
+                tracks source code changes, allowing multiple developers to easily collaborate and maintain a history of
+                edits .
+            </p>
+
+            <h4 style="margin-top: 1.2rem;">Key Concepts</h4>
+            <ul class="feature-grid">
+                <li><strong>Repository</strong> -- A directory holding project files and version history .</li>
+                <li><strong>Commits</strong> -- Snapshots of the project at a specific time .</li>
+                <li><strong>Branches</strong> -- Independent lines of work for new features or bug fixes .</li>
+                <li><strong>Merging</strong> -- Combining edits from different branches together .</li>
+                <li><strong>Remote Repositories</strong> -- Network-hosted project copies (e.g., GitHub, GitLab)[cite:
+                    1].</li>
+                <li><strong>Cloning</strong> -- Downloading a remote repository to your local machine .</li>
+            </ul>
+        </div>
+
+        <!-- ---- Why Git? ---- -->
+        <div class="card">
+            <h2><i class="fa-regular fa-circle-question"
+                    style="color: var(--accent, #6c8cff); margin-right: 0.5rem;"></i>Why Do We Need Git?</h2>
+            <ul class="feature-grid">
+                <li><strong>Version Control</strong> -- Keep a full history of all file changes .</li>
+                <li><strong>Collaboration</strong> -- Multiple people can work together without overriding each other's
+                    code .</li>
+                <li><strong>Branching</strong> -- Safely experiment or build features without breaking the main
+                    project .</li>
+                <li><strong>Distributed System</strong> -- Every user has a full project backup locally .</li>
+                <li><strong>Efficiency</strong> -- Git is fast because it only saves the actual changes made to files,
+                    not entire copies .</li>
+            </ul>
+        </div>
+
+        <!-- ---- VCS ---- -->
+        <div class="card">
+            <h2><i class="fa-solid fa-folder-tree"></i>What is a Version Control System (VCS)?</h2>
+            <p>
+                A <strong>VCS</strong> tracks and manages file changes over time. It allows developers to collaborate
+                while protecting the integrity of the codebase .
+            </p>
+
+            <h4 style="margin-top: 1.2rem;">Main Types</h4>
+            <ul style="list-style: none; padding: 0; margin: 0.5rem 0;">
+                <li style="padding: 0.4rem 0 0.4rem 1.8rem; position: relative;">
+                    <span style="position: absolute; left: 0; color: var(--accent, #6c8cff);">▹</span>
+                    <strong>Centralized VCS</strong> -- Uses a single central server (e.g., SVN) .
+                </li>
+                <li style="padding: 0.4rem 0 0.4rem 1.8rem; position: relative;">
+                    <span style="position: absolute; left: 0; color: var(--accent, #6c8cff);">▹</span>
+                    <strong>Distributed VCS</strong> -- Every user holds a complete copy of the repository (e.g.,
+                    Git) .
+                </li>
+            </ul>
+        </div>
+
+        <!-- ---- Git Lifecycle ---- -->
+        <div class="card">
+            <h2><i class="fa-solid fa-arrows-spin"></i> The Git Lifecycle</h2>
+            <p>The standard process for tracking code and collaborating :</p>
+            <ul class="feature-grid">
+                <li><strong>Initialize</strong> -- Start tracking a folder using <span class="inline-code">git
+                        init</span> .</li>
+                <li><strong>Working Directory</strong> -- Where you actively edit files .</li>
+                <li><strong>Staging</strong> -- Selecting files for the next commit using <span class="inline-code">git
+                        add</span> .</li>
+                <li><strong>Committing</strong> -- Saving a snapshot to the local repo using <span
+                        class="inline-code">git commit</span> .</li>
+                <li><strong>Branching & Merging</strong> -- Creating isolated work paths and later combining them[cite:
+                    1].</li>
+                <li><strong>Push & Pull</strong> -- Syncing your local changes with a remote repository .</li>
+            </ul>
+        </div>
+
+        <!-- ---- Configuration ---- -->
+        <div class="card">
+            <h2><i class="fa-solid fa-gear"></i> Configuration &amp; Installation</h2>
+
+            <p>
+                Before using Git, you must install the latest stable version of <strong>Git for Windows</strong>.
+                Git is a distributed version control system that helps you track changes in your source code,
+                collaborate with others, and maintain a complete history of your projects.
+            </p>
+
+            <h3 style="margin-top:1rem;">Step 1: Download Visual Studio Code and git</h3>
+
+
+            <p>
+                Download the latest Visual Studio Code installer from the official website.
+            </p>
+
+            <a href="https://code.visualstudio.com/" class="external-link">
+                Download Visual Studio Code for Windows
+                <i class="fa-brands fa-visual-studio" style="color:rgb(0, 0, 0);"></i>
+            </a>
+
+            <p>
+                Download the latest 64-bit installer from the official Git website. Always download Git from the
+                official source to ensure you receive the latest stable and secure release.
+            </p>
+
+            <a href="https://git-scm.com/install/windows" class="external-link">
+                Download Git for Windows (Latest Stable Release)
+                <i class="fa-brands fa-git" style="color:rgb(74, 65, 35);"></i>
+            </a>
+
+            <div class="note-box" style="margin-top:1rem;">
+                <i class="fa-solid fa-circle-info"></i>
+                <strong>Recommendation:</strong>
+                Download the <strong>64-bit Standalone Installer</strong>. This is the recommended version for
+                modern Windows computers.
+            </div>
+
+            <h3 style="margin-top:1.5rem;">Step 2: Install Git</h3>
+
+            <p>
+                Run the downloaded installer and proceed through the installation wizard. Unless instructed
+                otherwise by your instructor, the default installation settings are suitable for almost all users.
+            </p>
+
+            <p><strong>Recommended Installation Options</strong></p>
+
+            <ul style="margin-left:1.5rem;">
+                <li>✔ Accept the license agreement.</li>
+                <li>✔ Install Git in the default location.</li>
+                <li>✔ Keep the default components selected.</li>
+                <li>✔ Choose <strong>Visual Studio Code</strong> as the default editor (if installed).</li>
+                <li>✔ Select <strong>Git from the command line and also from third-party software</strong>.</li>
+                <li>✔ Use the bundled OpenSSH.</li>
+                <li>✔ Use the bundled OpenSSL library.</li>
+                <li>✔ Checkout Windows-style, commit Unix-style line endings (recommended).</li>
+                <li>✔ Use MinTTY as the terminal (default).</li>
+                <li>✔ Enable Git Credential Manager.</li>
+                <li>✔ Enable file system caching.</li>
+                <li>✔ Click <strong>Install</strong> and wait for the installation to complete.</li>
+            </ul>
+
+            <h3 style="margin-top:1.5rem;">Step 3: Verify the Installation</h3>
+
+            <p>
+                After installation, open <strong>Command Prompt</strong>, <strong>PowerShell</strong>,
+                <strong>Git Bash</strong>, or the integrated terminal in <strong>Visual Studio Code</strong>,
+                and execute the following command:
+            </p>
+
+            <div class="code-block no-copy">
+                <code>
+                    git --version
+                </code>
+            </div>
+
+            <p>
+                If Git has been installed successfully, you should see output similar to:
+            </p>
+
+            <div class="output-block">
+                <code>
+                    git version 2.55.0.windows.1
+                </code>
+            </div>
+
+            <div class="note-box">
+                <i class="fa-solid fa-circle-check"></i>
+                <strong>Expected Result:</strong>
+                If the version number is displayed, Git has been installed successfully and is ready to use.
+            </div>
+
+            <h3 style="margin-top:1.5rem;">Step 4: Configure Your Git Identity</h3>
+
+            <p>
+                Every Git commit records information about the author. Before creating your first repository,
+                configure your global username and email address. These details become part of your commit history.
+            </p>
+
+            <div class="code-block no-copy no-copy">
+                <code>
+                    git config --global user.name "Your Full Name" <br>
+                </code>
+
+            </div>
+            <div class="code-block no-copy no-copy">
+                <code>
+                    git config --global user.email "your.email@example.com"
+                </code>
+            </div>
+
+            <p>
+                Replace the values above with your own name and the email address associated with your GitHub account.
+                Using the same email address as your GitHub account allows GitHub to correctly associate your commits
+                with your profile.
+            </p>
+
+            <h3 style="margin-top:1.5rem;">Step 5: Verify Your Configuration</h3>
+
+            <p>
+                Confirm that your Git identity has been configured correctly by running:
+            </p>
+
+            <div class="code-block no-copy no-copy">
+                <code>
+                    git config --global user.name<br>
+                    git config --global user.email
+                </code>
+            </div>
+
+            <p>
+                Alternatively, display all global configuration settings using:
+            </p>
+
+            <div class="code-block no-copy">
+                <code>
+                    git config --global --list
+                </code>
+            </div>
+
+            <div class="note-box">
+                <i class="fa-solid fa-lightbulb"></i>
+                <strong>Important:</strong>
+                Configure your Git username and email only once on a computer. These settings apply to all
+                repositories you create on that system unless overridden locally.
+            </div>
+
+            <div class="note-box">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <strong>Common Mistakes:</strong>
+                <ul style="margin:0.5rem 0 0 1.25rem;">
+                    <li>Using a different email address from your GitHub account.</li>
+                    <li>Typing <span class="inline-code">user.name</span> or <span class="inline-code">user.email</span>
+                        incorrectly.</li>
+                    <li>Forgetting to include quotation marks around names containing spaces.</li>
+                    <li>Not verifying the installation before proceeding with the lab exercises.</li>
+                </ul>
+            </div>
+
+            <div class="youtube-card">
+                <!-- Added class="external-link" here so your JS picks it up -->
+                <a href="https://youtu.be/PynvOZzMH3c" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Watch the Video Tutorial</span>
+                        <span class="yt-subtitle">Git & VS Code Installation Guide</span>
+                    </div>
+                </a>
+            </div>
+
+
+        </div>
+
+
+        <!-- ---- Git Commands List ---- -->
+        <div class="card">
+            <h2><i class="fa-solid fa-terminal" style="color: var(--accent, #6c8cff); margin-right: 0.5rem;"></i>Common
+                Git Commands</h2>
+            <p>A quick reference list of widely used Git commands for tracking changes in software development
+                projects :</p>
+
+            <ul class="feature-grid" style="margin-top: 1rem;">
+                <li><span class="inline-code">git init</span> -- Initializes a new Git repository .</li>
+                <li><span class="inline-code">git clone &lt;url&gt;</span> -- Copies a remote repository to your
+                    local machine .</li>
+                <li><span class="inline-code">git add &lt;file&gt;</span> -- Stages a file for the next
+                    commit .</li>
+                <li><span class="inline-code">git commit -m "msg"</span> -- Saves staged changes with a descriptive
+                    message .</li>
+                <li><span class="inline-code">git status</span> -- Shows the status of your working directory and
+                    staged files .</li>
+                <li><span class="inline-code">git log</span> -- Displays a history of all previous commits[cite:
+                    1].</li>
+                <li><span class="inline-code">git diff</span> -- Shows differences between the working directory
+                    and the last commit .</li>
+                <li><span class="inline-code">git branch</span> -- Lists all branches and highlights the current
+                    one .</li>
+                <li><span class="inline-code">git branch &lt;name&gt;</span> -- Creates a new branch .</li>
+                <li><span class="inline-code">git checkout &lt;branch&gt;</span> -- Switches to a different
+                    branch .</li>
+                <li><span class="inline-code">git merge &lt;branch&gt;</span> -- Merges a specified branch into
+                    your current one .</li>
+                <li><span class="inline-code">git pull</span> -- Fetches and merges changes from a remote
+                    repository .</li>
+                <li><span class="inline-code">git push</span> -- Uploads local commits to a remote repository[cite:
+                    1].</li>
+                <li><span class="inline-code">git remote</span> -- Lists connected remote repositories .
+                </li>
+                <li><span class="inline-code">git fetch</span> -- Retrieves remote changes without merging
+                    them .</li>
+                <li><span class="inline-code">git reset &lt;file&gt;</span> -- Unstages a file .</li>
+                <li><span class="inline-code">git reset --hard &lt;commit&gt;</span> -- Discards all changes and
+                    resets to a specific commit .</li>
+                <li><span class="inline-code">git stash</span> -- Temporarily saves uncommitted changes .
+                </li>
+                <li><span class="inline-code">git tag</span> -- Lists and manages release tags .</li>
+                <li><span class="inline-code">git blame &lt;file&gt;</span> -- Shows who changed each line in a
+                    file and when .</li>
+                <li><span class="inline-code">git rm &lt;file&gt;</span> -- Deletes a file from the working
+                    directory and repository .</li>
+                <li><span class="inline-code">git mv &lt;old&gt; &lt;new&gt;</span> -- Renames a file and stages
+                    the change .</li>
+            </ul>
+
+            <div class="note-box" style="margin-top: 1.5rem;">
+                <i class="fa-solid fa-circle-info"></i>
+                <strong>Tip:</strong> For advanced usage, use <span class="inline-code">git --help</span> followed by
+                the command name (e.g., <span class="inline-code">git help commit</span>) to get more information.
+            </div>
+        </div>
+
+
+        <!-- ---- Experiment 1 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 1.</span> Setting Up, Basic Commands, and Pushing to Remote</h3>
+            <p><strong>Task:</strong> Initialize a new Git repository in a directory. Create a new file, add it to the
+                staging area, commit the changes with an appropriate commit message, and push it to a remote repository.
+            </p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> Think of Git as a camera for your project. First, you turn the camera on
+                (<span class="inline-code">init</span>). Then, you create your work (a file). Next, you put your work on
+                a stage to get ready for the picture (<span class="inline-code">add</span>). You take the
+                actual picture and label it (<span class="inline-code">commit</span>). Finally, you upload your picture
+                album to the internet so it is safely backed up and others can see it (<span class="inline-code">remote
+                    add</span> and <span class="inline-code">push</span>).</p>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li>Open your terminal (or Git Bash) and navigate to the directory (folder) where you want to start your
+                    project.</li>
+
+                <li><strong>first make a folder:</strong> This command creates an empty folder
+                    <div class="code-block no-copy no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    mkdir lab1
+                </code>
+                    </div>
+                </li>
+                <li><strong>get inside the new folder:</strong> This command cd stands for change directory
+                    <div class="code-block no-copy no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    cd lab1
+                </code>
+                    </div>
+                </li>
+
+                <li><strong>Initialize the repository:</strong> This command creates a hidden folder called <span
+                        class="inline-code">.git</span> inside your current directory. This hidden folder is what turns
+                    a normal, everyday folder into a Git repository that can track changes.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git init
+                </code>
+                    </div>
+                </li>
+                <li>
+                    <strong>Create a new file:</strong> Instead of opening a text editor, you can create a file directly
+                    from your terminal. The <span class="inline-code">echo</span> command prints text, and the <span
+                        class="inline-code">&gt;</span> symbol pushes that text into a new file called <span
+                        class="inline-code">my_file.txt</span>.
+                    <a href="./WebSnippet.html" class="external-link button-link">
+                        <i class="fa fa-book" style="color:black">
+                        </i>
+                        Example programs and snippets
+                    </a>
+                    <p>or use the below command to create a file using command prompt</p>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    echo "This is my very first Git experiment." > my_file.txt
+                </code>
+                    </div>
+                </li>
+                <li><strong>Add the file to the staging area:</strong> Git doesn't track files automatically. The <span
+                        class="inline-code">add</span> command tells Git to place this specific file into the "staging
+                    area," which is like a waiting room before the final save.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git add my_file.txt
+                </code>
+                    </div>
+                </li>
+                <li><strong>Commit the changes:</strong> The <span class="inline-code">commit</span> command takes a
+                    permanent snapshot of everything in the staging area. The <span class="inline-code">-m</span> flag
+                    stands for "message". You must always wrap your descriptive
+                    message in double quotes. This message acts as a historical record.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git commit -m "Add a new file called my_file.txt"
+                </code>
+                    </div>
+                </li>
+                <li><strong>Connect to a Remote Cloud (GitHub):</strong> Before you can upload, you need to tell your
+                    local Git where to send the files. First, create an empty repository on GitHub to get a URL.
+
+                    <!-- Collapsible Image Section Added Here -->
+                    <details
+                        style="margin: 1rem 0; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; background-color: #f9f9f9;">
+                        <summary style="cursor: pointer; font-weight: bold; color: #0366d6;">📸 Click here to see where
+                            to create a new repository on GitHub</summary>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <!-- REPLACE the src value below with the path to your actual screenshot -->
+                            <img src="./images/Screenshot 2026-09-23 220145.png"
+                                alt="Screenshot showing how to create a GitHub repository"
+                                style="max-width: 100%; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <!-- REPLACE the src value below with the path to your actual screenshot -->
+                            <img src="./images/create-repo.png"
+                                alt="Screenshot showing how to create a GitHub repository"
+                                style="max-width: 100%; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <!-- REPLACE the src value below with the path to your actual screenshot -->
+                            <img src="./images/repo-url.png" alt="Screenshot showing where is GitHub repository url"
+                                style="max-width: 100%; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+
+                    </details>
+
+                    Then, use the <span class="inline-code">remote add</span> command. We usually name this connection
+                    <span class="inline-code">origin</span>.
+                    <!-- 
+                <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                    <code>
+                        git remote add origin https://github.com/yourusername/your-repo-name.git
+                    </code>
+                </div>
+                 -->
+
+
+
+                    <div class="output-block" style="margin: 0.5rem 0;">
+                        <code>
+                        git remote add origin https://github.com/yourusername/your-repo-name.git
+                    </code>
+                    </div>
+                    <p style="margin-top: 0.25rem; font-size: 0.9rem; opacity: 0.8;">Replace the URL above with the
+                        actual link from your GitHub account.</p>
+                </li>
+                <li><strong>Push (Upload) your code:</strong> The <span class="inline-code">push</span> command uploads
+                    your local snapshots to the remote cloud server. The <span class="inline-code">-u</span>
+                    flag links your local branch to the remote branch so next time you can just type <span
+                        class="inline-code">git push</span>.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git push -u origin main
+                </code>
+                    </div>
+                    <p style="margin-top: 0.25rem; font-size: 0.9rem; opacity: 0.8;"><em>Note: If your default branch is
+                            "master", use <span class="inline-code">git push -u origin master</span> instead.</em>
+                    </p>
+                </li>
+            </ol>
+
+            <div class="note-box" style="margin-top: 1rem;">
+                <i class="fa-solid fa-lock"></i>
+                <strong>Authentication Notice:</strong> When you run the <span class="inline-code">git push</span>
+                command for the very first time, the terminal will pause and tell you to <strong>"use browser to
+                    authenticate"</strong>. A GitHub window will pop up in your web browser asking you to log in or
+                authorize Git credential manager. Simply click "Authorize" or log in with your GitHub details to
+                securely connect your computer to your account.
+            </div>
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> After these steps, your changes are successfully committed, and your repository
+                now has a version history tracking the new file locally, and a secure backup hosted online.
+            </div>
+
+            <div class="youtube-card">
+                <!-- Added class="external-link" here so your JS picks it up -->
+                <a href="https://www.youtube.com/watch?v=VcXRyImGrLc" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Watch the Video Tutorial</span>
+                        <span class="yt-subtitle">Experiment 1 - Project Management with Git</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+
+
+
+
+
+        <!-- ---- Experiment 2 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 2.</span> Creating and Managing Branches</h3>
+            <p><strong>Task:</strong> Set up a new workspace for Lab 2, initialize a Git repository, create a new branch
+                named "feature-branch", add some work, switch back to the main branch, and merge the feature branch.</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> Branches allow you to create an isolated workspace. Imagine writing a
+                rough draft of an essay on a separate piece of paper. Once you are sure it is perfect, you copy it onto
+                your final, main document. That copying process is called "merging".</p>
+
+            <div class="note-box"
+                style="margin-top: 1rem; margin-bottom: 1rem; background-color: rgba(52, 152, 219, 0.1); border-left-color: #3498db;">
+                <i class="fa-solid fa-circle-info" style="color: #3498db;"></i>
+                <strong>Note on "main" vs "master":</strong> Most modern Git installations and platforms like GitHub now
+                use <strong>main</strong> as the default branch name. Historically, the default branch was called
+                <strong>master</strong>. If your terminal shows <code>master</code> instead of <code>main</code> after
+                initializing your repository, simply replace the word <code>main</code> with <code>master</code> in all
+                the commands below.
+            </div>
+
+
+            <strong>Close the command so that you come back to the main folder</strong>
+
+            <!-- Windows Git Bash Instruction -->
+            <div
+                style="margin: 1rem 0; padding: 0.8rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-left: 4px solid #0078D7; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-brands fa-windows" style="color: #0078D7; font-size: 1.2rem;"></i>
+                <div style="font-size: 0.95rem;">
+                    <strong>Windows Users:</strong> To open your terminal, press the <strong>Windows Key</strong> <i
+                        class="fa-brands fa-windows" style="font-size: 0.8rem;"></i>, type <code>Git Bash</code>, and
+                    press <strong>Enter</strong>.
+                </div>
+            </div>
+
+
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li><strong>Create a new folder for Lab 2:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    mkdir lab2
+                         </code>
+                    </div>
+                </li>
+                <li><strong>Navigate into the new folder:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    cd lab2
+                </code>
+                    </div>
+                </li>
+                <li><strong>Initialize the repository:</strong> Turn this new folder into a Git repository.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git init
+                </code>
+                    </div>
+                </li>
+                <li><strong>Make an initial commit:</strong> <em>(Crucial step!)</em> Git will not let you create new
+                    branches until your main branch has at least one snapshot. Let's create a starting file and commit
+                    it.
+                    <br />
+                    the below command is to create a new file
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    echo "Starting point for lab 2" > initial.txt
+                </code>
+                    </div>
+                    <br />
+                    the below line is to add all the files for staging
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git add .
+                </code>
+                    </div>
+                    <br />
+                    below command is for saving the chanes made
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git commit -m "Initial commit on main branch"
+                </code>
+                    </div>
+
+                </li>
+                <li><strong>Create and switch to a new branch:</strong> Using the <span class="inline-code">-b</span>
+                    flag tells Git to do two things at once: First, create a new branch named "feature-branch", and
+                    second, immediately switch your active workspace to it.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git checkout -b feature-branch
+                </code>
+                    </div>
+                </li>
+                <li><strong>Make changes, stage, and commit on the feature branch:</strong> Create a new file to
+                    represent your new feature.
+                    <a href="./WebSnippet.html" class="external-link button-link">
+                        <i class="fa fa-book" style="color:black">
+                        </i>
+                        Example programs and snippets
+                    </a>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    echo "Building a new feature." > new_feature.txt
+                </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git add .
+                </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git commit -m "Added new feature on feature-branch"
+                </code>
+                    </div>
+                </li>
+                <li><strong>Switch back to the main workspace:</strong> Now that your feature is saved safely on its own
+                    branch, travel back to the main timeline.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git checkout main
+                </code>
+                    </div>
+                </li>
+                <li><strong>Merge the changes:</strong> The <span class="inline-code">merge</span> command reaches out
+                    to the "feature-branch", grabs all the completed work you just did, and seamlessly combines it into
+                    your current "main" branch.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git merge feature-branch
+                </code>
+                    </div>
+                </li>
+                <li><strong>(Optional) Connect and Push to Remote:</strong> If you want to push this to GitHub, add your
+                    remote origin and push.
+                    <br />
+
+                    <div class="output-block" style="margin: 0.5rem 0;">
+                        <code>
+
+                    git remote add origin https://github.com/yourusername/your-repo-name.git<br>
+                </code>
+                    </div>
+                    <br />
+
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+
+                    git push -u origin main
+                </code>
+                    </div>
+                </li>
+            </ol>
+            <div class="youtube-card">
+                <!-- Added class="external-link" here so your JS picks it up -->
+                <a href="https://www.youtube.com/watch?v=T2IR41JMHmY" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Watch the Video Tutorial</span>
+                        <span class="yt-subtitle">Experiment 2 - Project Management with Git</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> You successfully created an entirely new workspace, created an isolated branch
+                to work on a feature, and merged that feature securely back into your main project history.
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+        <!-- ---- Experiment 3 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 3.</span> Creating and Managing Branches (Stashing)</h3>
+            <p><strong>Task:</strong> Set up a new workspace for Lab 3, initialize a Git repository, create some
+                unfinished work, stash the changes, switch to a different branch, and then return to apply the stashed
+                changes.</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> Sometimes you are halfway through writing code, but you suddenly need to switch
+                to another branch to fix an urgent bug. Because your code is unfinished, you shouldn't "commit"
+                it yet. <span class="inline-code">stash</span> acts like a temporary clipboard. It sweeps your messy
+                desk clean so you can switch branches, and lets you bring the mess back later when you are ready to
+                finish.</p>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li><strong>Create and enter a new folder for Lab 3:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    mkdir lab3<br>
+                    cd lab3
+                </code>
+                    </div>
+                </li>
+                <li><strong>Initialize and make a base commit:</strong> Remember, you need at least one commit before
+                    you can create other branches to switch to!
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git init<br>
+                    echo "Base project file" > project.txt<br>
+                    git add .<br>
+                    git commit -m "Initial commit"
+                </code>
+                    </div>
+                </li>
+                <li><strong>Create a second branch (for later):</strong> We will create a "bug-fix" branch but stay on
+                    our current main branch for now.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git branch bug-fix
+                </code>
+                    </div>
+                </li>
+                <li><strong>Start some messy work (Do NOT commit):</strong> Add some new unfinished text to a file.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    echo "Half-written code..." > unfinished.txt<br>
+                    git add .
+                </code>
+                    </div>
+                    <p style="margin-top: 0.25rem; font-size: 0.9rem; opacity: 0.8;"><em>If you try to
+                            <code>git checkout bug-fix</code> right now with uncommitted changes, Git might block you or
+                            carry the messy file over to the other branch!</em></p>
+                </li>
+                <li><strong>Stash your current changes:</strong> This command takes your uncommitted modifications and
+                    hides them away in temporary storage, leaving you with a clean working directory.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git stash save "Working on unfinished text"
+                </code>
+                    </div>
+                </li>
+                <li><strong>Switch to the desired branch safely:</strong> Now that your workspace is clean, it is safe
+                    to travel to the other branch.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git checkout bug-fix
+                </code>
+                    </div>
+                    <p style="margin-top: 0.25rem; font-size: 0.9rem; opacity: 0.8;"><em>You can do your bug fixes here.
+                            Let's pretend you finished them and are ready to go back.</em></p>
+                </li>
+                <li><strong>Switch back to your original branch:</strong> Let's go back to finish our half-written work.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                           git checkout main
+                        </code>
+                    </div>
+                </li>
+                <li><strong>check the saved stash:</strong> you can also get a list of all the stashes
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                          git stash list
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Apply the stashed changes:</strong> The <span class="inline-code">pop</span> command unpacks
+                    the temporary clipboard, restores your half-finished work exactly as you left it, and deletes it
+                    from the stash clipboard.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git stash pop
+                </code>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(52, 152, 219, 0.1); border-left-color: #3498db;">
+                <i class="fa-solid fa-circle-info" style="color: #3498db;"></i>
+                <strong>Tip: <code>apply</code> vs <code>pop</code>:</strong> <span class="inline-code">git stash
+                    pop</span> restores the files AND deletes the stash from memory. <span class="inline-code">git stash
+                    apply</span> restores the files but KEEPS a backup in the stash memory just in case. You can view
+                all saved stashes anytime by typing <span class="inline-code">git stash list</span>.
+            </div>
+
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=oOULbqm46i8" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Git Stashing</span>
+                        <span class="yt-subtitle">Experiment 3 - Project Management with Git</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> You successfully paused your current work, safely stored it out of the way,
+                switched tasks, and resumed exactly where you left off.
+            </div>
+        </div>
+
+        <!-- ---- Experiment 4 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 4.</span> Collaboration and Remote Repositories</h3>
+            <p><strong>Task:</strong> Clone a remote Git repository to your local machine.</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> "Cloning" means downloading an exact, full copy of a project from a cloud server
+                (like GitHub) onto your personal computer. It brings down every file, and every single historical
+                snapshot ever taken.</p>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li>Open your terminal or command prompt.</li>
+                <li><strong>Navigate to your desired folder:</strong> Use the <span class="inline-code">cd</span>
+                    (change directory) command to enter the folder where you want this project to live on your hard
+                    drive.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>mkdir lab4</code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>cd lab4</code>
+                    </div>
+                </li>
+                <li><strong>Clone the repository:</strong> Type <span class="inline-code">git clone</span> followed by
+                    the web address (URL) of the project. This command automatically creates a new folder,
+                    downloads everything, and connects your local folder to the remote cloud server.
+                    <div class="code-block" style="margin: 0.5rem 0;">
+                        <code>git clone https://github.com/Pruthviraj-Guddu/Web-Demon-Slayer-Card.git</code>
+                    </div>
+                </li>
+                <li>Wait for Git to clone the repository to your local machine. Once complete, you will have a local
+                    copy in your chosen directory.</li>
+
+                <li><strong>To verify it worked:</strong> note that the repository you are trying to clone shoud be
+                    either public or you should have permission to clone it
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                                cd Web-Demon-Slayer-Card
+                        </code>
+                    </div>
+                    <strong>list out all the files</strong>
+
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                                dir
+                        </code>
+                    </div>
+
+                </li>
+
+
+
+            </ol>
+
+            <div class="note-box" style="margin-top: 1rem;">
+                <i class="fa-regular fa-circle-check"></i>
+                <strong>Result:</strong> You can now work with the cloned repository on your local machine, make
+                changes, and push those changes back to the remote repository as needed.
+            </div>
+
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=3H5lCX41Ow0" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Cloaning</span>
+                        <span class="yt-subtitle">Experiment 4 - Project Management with Git</span>
+                    </div>
+                </a>
+            </div>
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=CZktxRGQie8" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Lab 4 Fun activity</span>
+                        <span class="yt-subtitle">make your own greeting - Project Management with Git</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ---- Experiment 5 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 5.</span> Collaboration and Remote Repositories (Fetch & Rebase)</h3>
+            <p>Collaboration and Remote Repositories:
+                Fetch the latest changes from a remote repository and rebase your local branch onto the updated
+                remote branch</p>
+            <p><strong>Task:</strong> Set up a new workspace for Lab 5, initialize Git, commit, and push. Simulate
+                teamwork by making changes online via GitHub, make a separate local change, fetch the updates, and
+                rebase your local branch onto the updated remote branch.</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> When working with a team, someone else might upload code to the online repository
+                while you are working on your own code locally.
+                <span class="inline-code">git fetch</span> securely downloads their new code to your computer but
+                doesn't mix it into your files yet.
+                <span class="inline-code">git rebase</span> then takes your un-pushed local work, sets it aside,
+                fast-forwards your folder to match the new online code, and gracefully replays your work perfectly on
+                top. This keeps the project's history in a straight, clean line.
+            </p>
+
+            <!-- Windows Git Bash Instruction -->
+            <div
+                style="margin: 1rem 0; padding: 0.8rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-left: 4px solid #0078D7; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-brands fa-windows" style="color: #0078D7; font-size: 1.2rem;"></i>
+                <div style="font-size: 0.95rem;">
+                    <strong>Windows Users:</strong> To open your terminal, press the <strong>Windows Key</strong> <i
+                        class="fa-brands fa-windows" style="font-size: 0.8rem;"></i>, type <code>Git Bash</code>, and
+                    press <strong>Enter</strong>.
+                </div>
+            </div>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li><strong>Create a new folder for Lab 5:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    mkdir lab5
+                </code>
+                    </div>
+                </li>
+                <li><strong>Navigate into the new folder:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    cd lab5
+                </code>
+                    </div>
+                </li>
+                <li><strong>Initialize the repository:</strong> Turn this folder into a Git repository.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git init
+                </code>
+                    </div>
+                </li>
+                <li><strong>Make the foundational commit:</strong> Let's create a starting file so we have a base
+                    history to work with.
+                    <br />
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    echo "Base setup for collaboration" > base_file.txt
+                </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git add .
+                </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git commit -m "Initial commit for lab 5"
+                </code>
+                    </div>
+                </li>
+                <li><strong>Connect and Push to GitHub:</strong> Create a new empty repository on GitHub. Link it and
+                    push your code.
+                    <br />
+                    <div class="output-block" style="margin: 0.5rem 0;">
+                        <code>
+                    git remote add origin https://github.com/yourusername/your-repo-name.git
+                </code>
+                    </div>
+                    <p style="margin-top: 0.25rem; font-size: 0.9rem; opacity: 0.8;">Replace the URL above with your
+                        actual GitHub repository link.</p>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git push -u origin main
+                </code>
+                    </div>
+                </li>
+
+                <li><strong>Simulate Team Collaboration (Make Changes Online):</strong>
+                    Leave your terminal for a moment and open your repository on the GitHub website.
+                    <ul style="margin-top: 0.5rem; margin-bottom: 0.5rem; list-style-type: disc; margin-left: 1.5rem;">
+                        <li>Click the <strong>Add file</strong> button, then select <strong>Create new file</strong>.
+                        </li>
+                        <li>Name the file <code>online_update.txt</code> and type some text into it.</li>
+                        <li>Click the green <strong>Commit changes...</strong> button at the top right to save it
+                            directly to the main branch.</li>
+                    </ul>
+
+                    <!-- Collapsible Image Section Added Here -->
+                    <details
+                        style="margin: 1rem 0; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; background-color: #f9f9f9;">
+                        <summary style="cursor: pointer; font-weight: bold; color: #0366d6;">📸 Click here to see steps
+                        </summary>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <img src="./images/lab5/lab5-1.png" alt="Screenshot showing where to open file"
+                                style="max-width: 100%; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <img src="./images/lab5/lab5-2.png" alt="Screenshot showing how to create a new file"
+                                style="max-width: 100%; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <img src="./images/lab5/lab5-3.png"
+                                alt="Screenshot showing giving name to file, adding content"
+                                style="max-width: 100%; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <img src="./images/lab5/lab5-4.png" alt="Screenshot showing commiting new changes"
+                                style="max-width: 100%; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <img src="./images/lab5/lab5-5.png" alt="Screenshot verifying files added"
+                                style="max-width: 100%; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                    </details>
+
+
+
+                    <em>(Your cloud repository is now one step ahead of your local computer!)</em>
+                </li>
+
+                <li><strong>Make a Divergent Local Change:</strong> Back in your terminal, create a completely different
+                    file. We are simulating that you were working locally while your "teammate" updated the cloud.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    echo "My local offline work" > local_work.txt
+                </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                    git add .
+                </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                             git commit -m "Added my local work"
+                        </code>
+                    </div>
+                </li>
+
+
+                <li>
+                    <div class="warning-note">
+                        <strong>try pusing the code:</strong> The push will fail because your local commit history
+                        is different from the remote repository's history.
+                        <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                            <code>
+                                 git push origin main
+                             </code>
+                        </div>
+                    </div>
+                </li>
+
+
+
+                <li><strong>Fetch the latest remote changes:</strong> This command securely downloads the information
+                    about <code>online_update.txt</code> from GitHub, but does not alter your working folder yet.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                          git fetch origin
+                         </code>
+                    </div>
+                </li>
+
+                <li><strong>Rebase your local branch:</strong> This tells Git: "Take my local commit, temporarily hide
+                    it, update my folder to match GitHub's newest version, and then apply my local commit exactly on
+                    top."
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                             git rebase origin/main
+                        </code>
+                    </div>
+                </li>
+
+                <li><strong>Push the perfectly merged timeline:</strong> Because you rebased, your history is a clean
+                    straight line. You can now safely push your local work to GitHub.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git push origin main
+                        </code>
+                    </div>
+                    <!-- Collapsible Image Section Added Here -->
+                    <details
+                        style="margin: 1rem 0; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; background-color: #f9f9f9;">
+                        <summary style="cursor: pointer; font-weight: bold; color: #0366d6;">📸 Click here to what it
+                            should look like
+                        </summary>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <img src="./images/lab5/lab5-6.png" alt="Screenshot showing all the commits"
+                                style="max-width: 100%; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+
+                    </details>
+                </li>
+            </ol>
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(52, 152, 219, 0.1); border-left-color: #3498db;">
+                <i class="fa-solid fa-circle-info" style="color: #3498db;"></i>
+                <strong>Merge vs. Rebase:</strong> <span class="inline-code">git merge</span> creates a special "merge
+                commit" that ties two divergent branches together, resulting in a diamond-shaped history. <span
+                    class="inline-code">git rebase</span> rewrites history to look like you waited for your teammate to
+                finish before you started working, resulting in a single, easy-to-read straight line.
+            </div>
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=1VFRkn7R4es" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Lab 5 - Fetch & Rebase</span>
+                        <span class="yt-subtitle">make your own greeting - Project Management with Git</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> You successfully simulated a real-world teamwork scenario. You updated the
+                remote repository, did parallel work locally, fetched the new changes, and flawlessly integrated them
+                using rebase!
+            </div>
+        </div>
+
+        <!-- ---- Experiment 6 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 6.</span> Collaboration and Remote Repositories</h3>
+            <p><strong>Task:</strong> Set up a new workspace for Lab 6, initialize a Git repository, create a feature
+                branch, and write the command to merge "feature-branch" into "main" while providing a custom commit
+                message for the merge.</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> When you merge a branch, Git often performs a "fast-forward" merge if no other
+                changes have been made to the main branch. A fast-forward merge does not create a new merge commit. To
+                attach a <strong>custom commit message</strong> to a merge, you must force Git to create a merge commit
+                using the <code>--no-ff</code> (no fast-forward) flag.</p>
+
+            <div class="note-box"
+                style="margin-top: 1rem; margin-bottom: 1rem; background-color: rgba(52, 152, 219, 0.1); border-left-color: #3498db;">
+                <i class="fa-solid fa-circle-info" style="color: #3498db;"></i>
+                <strong>Note:</strong> The <code>--no-ff</code> flag guarantees that a specific merge commit object is
+                created, preserving the historical existence of the feature branch and allowing you to leave a detailed
+                custom message explaining the merge.
+            </div>
+
+            <strong>Close the command prompt so that you come back to the main folder</strong>
+
+            <!-- Windows Git Bash Instruction -->
+            <div
+                style="margin: 1rem 0; padding: 0.8rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-left: 4px solid #0078D7; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-brands fa-windows" style="color: #0078D7; font-size: 1.2rem;"></i>
+                <div style="font-size: 0.95rem;">
+                    <strong>Windows Users:</strong> To open your terminal, press the <strong>Windows Key</strong> <i
+                        class="fa-brands fa-windows" style="font-size: 0.8rem;"></i>, type <code>Git Bash</code>, and
+                    press <strong>Enter</strong>.
+                </div>
+            </div>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li><strong>Create a new folder for Lab 6:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            mkdir lab6
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Navigate into the new folder:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                         cd lab6
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Initialize the repository:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                           git init
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Make an initial commit on main:</strong> You need a base commit before creating new
+                    branches.
+                    <br />
+                    Create a starting file:
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "Starting point for lab 6" > main_file.txt
+                        </code>
+                    </div>
+                    <br />
+                    Stage the file:
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <br />
+                    Commit the file:
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Initial commit on main branch"
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Create and switch to the feature branch:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                             git checkout -b feature-branch
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Make changes on the feature branch:</strong> Create a file, stage it, and commit.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                         echo "Adding remote collaboration features." > collab.txt
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Added collab features"
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Switch back to the main branch:</strong> Return to the main timeline to prepare for the
+                    merge.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git checkout main
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Merge with a custom commit message:</strong> Use the <span
+                        class="inline-code">--no-ff</span> flag combined with the <span class="inline-code">-m</span>
+                    flag to force a merge commit and attach your custom explanation.
+
+                    <ol>
+                        <li><strong>--no-ff</strong> Creates a merge commit, preserving a clear record of when the
+                            feature branch was integrated.</li>
+                        <li><strong>-m</strong> Adds your custom merge commit message.</li>
+                    </ol>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git merge feature-branch --no-ff -m "Merge feature-branch into master"
+                        </code>
+                    </div>
+                </li>
+                <li><strong>(Optional) Connect and Push to Remote:</strong>
+                    <br />
+                    <div class="output-block" style="margin: 0.5rem 0;">
+                        <code>
+                            git remote add origin https://github.com/yourusername/your-repo-name.git<br>
+                        </code>
+                    </div>
+                    <br />
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git push -u origin main
+                        </code>
+                    </div>
+                </li>
+
+
+
+            </ol>
+
+            <div class="important-note">
+                <strong>Difference Between the Two Merge Commands:</strong>
+                <p>
+                    <strong>
+                        git merge feature-branch -m "message"
+                    </strong>
+                    Allows a fast-forward merge if possible.
+                </p>
+                <p>
+                    <strong>
+                        git merge feature-branch --no-ff -m "message"
+                    </strong>
+                    Forces a merge commit, even if fast-forward is possible.
+                </p>
+            </div>
+
+
+
+            
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=OohnDi9NjxQ" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Watch the Video Tutorial</span>
+                        <span class="yt-subtitle">Experiment 6 - Collaboration & Custom Merging</span>
+                    </div>
+                </a>
+            </div>
+            
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> You successfully forced a true merge commit using <code>--no-ff</code> and
+                attached a custom message, ensuring your project history explicitly documents when and why the feature
+                branch was integrated.
+            </div>
+        </div>
+
+        <!-- ---- Experiment 7 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 7.</span> Git Tags and Releases</h3>
+            <p><strong>Task:</strong> Set up a new workspace for Lab 7, initialize a Git repository, make an initial
+                commit, and write the command to create a lightweight Git tag named "v1.0" for a commit in your local
+                repository.</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> In Git, a <strong>tag</strong> acts like a permanent bookmark for a specific point
+                in your repository’s history. It is generally used to capture a release point (like a software version).
+                A <strong>lightweight tag</strong> is the simplest form of a tag—it is just a pointer to a specific
+                commit, without saving extra metadata like the tagger's name, email, or a message.</p>
+
+            <div class="note-box"
+                style="margin-top: 1rem; margin-bottom: 1rem; background-color: rgba(52, 152, 219, 0.1); border-left-color: #3498db;">
+                <i class="fa-solid fa-circle-info" style="color: #3498db;"></i>
+                <strong>Note:</strong> By default, pushing your branch to a remote repository (like GitHub) does
+                <em>not</em> push your tags. You must push tags explicitly using a separate command.
+            </div>
+
+            <strong>Close the command prompt so that you come back to the main folder</strong>
+
+            <!-- Windows Git Bash Instruction -->
+            <div
+                style="margin: 1rem 0; padding: 0.8rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-left: 4px solid #0078D7; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-brands fa-windows" style="color: #0078D7; font-size: 1.2rem;"></i>
+                <div style="font-size: 0.95rem;">
+                    <strong>Windows Users:</strong> To open your terminal, press the <strong>Windows Key</strong> <i
+                        class="fa-brands fa-windows" style="font-size: 0.8rem;"></i>, type <code>Git Bash</code>, and
+                    press <strong>Enter</strong>.
+                </div>
+            </div>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li><strong>Create a new folder for Lab 7:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            mkdir lab7
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Navigate into the new folder:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                         cd lab7
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Initialize the repository:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                           git init
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Make an initial commit:</strong> You must have at least one commit in your history before
+                    you can create a tag.
+                    <br />
+                    Create a starting file:
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "Version 1.0 ready for release" > release_notes.txt
+                        </code>
+                    </div>
+                    <br />
+                    Stage the file:
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <br />
+                    Commit the file:
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Prepare initial release"
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Create the lightweight tag:</strong> Run this command to attach the tag "v1.0" to the commit
+                    you just made.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                             git tag v1.0
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Verify the tag was created:</strong> List all tags in your repository to confirm it worked.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git tag
+                        </code>
+                    </div>
+                </li>
+
+                <li><strong>(Optional) Connect and Push everything to Remote:</strong> Remember to push your tags
+                    explicitly!
+                    <br />
+                    <div class="output-block" style="margin: 0.5rem 0;">
+                        <code>
+                            git remote add origin https://github.com/yourusername/your-repo-name.git<br>
+                        </code>
+                    </div>
+                    <br />
+                    Push the main branch:
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git push -u origin main
+                        </code>
+                    </div>
+                    <br />
+                    Push the newly created tag:
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git push origin v1.0
+                        </code>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="important-note">
+                <strong>Lightweight vs. Annotated Tags:</strong>
+                <p>
+                    <strong>
+                        git tag v1.0
+                    </strong>
+                    <br>
+                    Creates a <em>lightweight</em> tag. It is essentially just a pointer to a commit. Best for private
+                    or temporary object labels.
+                </p>
+                <p>
+                    <strong>
+                        git tag -a v1.0 -m "Release version 1.0"
+                    </strong>
+                    <br>
+                    Creates an <em>annotated</em> tag. This creates a full object in the Git database containing the
+                    tagger's name, email, date, and a tagging message. Recommended for public releases.
+                </p>
+            </div>
+
+            
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=KpxZ5S_7oR0" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Watch the Video Tutorial</span>
+                        <span class="yt-subtitle">Experiment 7 - Git Tags and Releases</span>
+                    </div>
+                </a>
+            </div>
+            
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> You successfully generated a base commit and attached a lightweight tag (v1.0)
+                to it, creating a permanent bookmark in your project timeline.
+            </div>
+        </div>
+
+        <!-- ---- Experiment 8 Solution ---- -->
+        <!-- ---- Experiment 8 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 8.</span> Advanced Git Operations</h3>
+            <p><strong>Task:</strong> Set up a new workspace for Lab 8, initialize a Git repository, create a series of
+                commits on a separate branch, and write the command to cherry-pick a range of commits from
+                "source-branch" to your current branch.</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> <strong>Cherry-picking</strong> allows you to pick specific commits from one
+                branch and apply them to another without merging the entire branch. When you want to pick a
+                <em>range</em> of commits (from commit A to commit B), you can use the syntax <code>A..B</code>.
+                However, because standard Git range syntax excludes the starting commit, we often use <code>A^..B</code>
+                to include commit A in the cherry-pick.
+            </p>
+
+            <div class="note-box"
+                style="margin-top: 1rem; margin-bottom: 1rem; background-color: rgba(52, 152, 219, 0.1); border-left-color: #3498db;">
+                <i class="fa-solid fa-circle-info" style="color: #3498db;"></i>
+                <strong>Note:</strong> To cherry-pick, you need to know the unique SHA-1 hashes (the random string of
+                characters) for the commits you want to move. You can find these by running <code>git log</code>.
+            </div>
+
+            <strong>Close the command prompt so that you come back to the main folder</strong>
+
+            <!-- Windows Git Bash Instruction -->
+            <div
+                style="margin: 1rem 0; padding: 0.8rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-left: 4px solid #0078D7; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-brands fa-windows" style="color: #0078D7; font-size: 1.2rem;"></i>
+                <div style="font-size: 0.95rem;">
+                    <strong>Windows Users:</strong> To open your terminal, press the <strong>Windows Key</strong> <i
+                        class="fa-brands fa-windows" style="font-size: 0.8rem;"></i>, type <code>Git Bash</code>, and
+                    press <strong>Enter</strong>.
+                </div>
+            </div>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li><strong>Create a new folder for Lab 8:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            mkdir lab8
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Navigate into the new folder:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            cd lab8
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Initialize the repository:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git init
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Make a base commit on main:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "Base project files" > base.txt
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Initial commit on main"
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Create and switch to the source-branch:</strong> This is where we will simulate our work.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                             git checkout -b source-branch
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Create a series of commits:</strong> We will make three separate commits to cherry-pick
+                    later.
+                    <br />
+                    Creating first file, adding it and commiting at A
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "Feature part 1" > feat1.txt 
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Commit A"
+                        </code>
+                    </div>
+                    <!--  -->
+                    <hr />
+                    Creating second file, adding it and commiting at B
+
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "Feature part 2" > feat2.txt
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Commit B"
+                        </code>
+                    </div>
+                    <hr />
+                    <!--  -->
+                    Creating third file, adding it and commiting at C
+
+
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "Feature part 3" > feat3.txt
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Commit C"
+                        </code>
+                    </div>
+
+
+
+                </li>
+                <li><strong>View your commit hashes:</strong> Run git log to see the history. Note down the hash for
+                    Commit A and Commit C.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git log --oneline
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Switch back to the branch you want to copy the commits into (main):</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git checkout main
+                        </code>
+                    </div>
+                </li>
+
+
+
+
+
+
+
+
+                <li><strong>Cherry-pick the range of commits:</strong> Replace <code>&lt;hash-A&gt;</code> and
+                    <code>&lt;hash-C&gt;</code> with the actual hashes from your <code>git log</code>. The
+                    <code>^</code> symbol ensures Commit A is included in the range.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git cherry-pick &lt;hash-A&gt;^..&lt;hash-C&gt;
+                        </code>
+                    </div>
+                </li>
+
+
+
+
+                <li><strong>(Optional) Connect and Push to Remote:</strong> If you want to push this to GitHub, add your
+                    own
+                    remote origin
+                    <br />
+
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git remote add origin https://github.com/yourusername/your-repo-name.git<br>
+                        </code>
+                    </div>
+                    <br />
+                    thne push the code
+
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git push -u origin main
+                        </code>
+                    </div>
+                </li>
+
+
+            </ol>
+
+            <div class="important-note">
+                <strong>Cherry-Pick Syntax Explained:</strong>
+                <p>
+                    <strong>
+                        git cherry-pick &lt;hash&gt;
+                    </strong>
+                    <br>
+                    Copies a <em>single</em> specific commit to your current branch.
+                </p>
+                <p>
+                    <strong>
+                        git cherry-pick &lt;hash-A&gt;..&lt;hash-B&gt;
+                    </strong>
+                    <br>
+                    Copies everything after Commit A up to Commit B (Excludes A).
+                </p>
+                <p>
+                    <strong>
+                        git cherry-pick &lt;hash-A&gt;^..&lt;hash-B&gt;
+                    </strong>
+                    <br>
+                    Copies the entire range from Commit A through Commit B (Includes A).
+                </p>
+            </div>
+
+            
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=nbDJeOkcH54" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Watch the Video Tutorial</span>
+                        <span class="yt-subtitle">Experiment 8 - Advanced Git Cherry-picking</span>
+                    </div>
+                </a>
+            </div>
+            
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> You successfully navigated advanced Git history and selectively copied a
+                targeted range of commits from one branch directly onto your main branch without a full merge.
+            </div>
+        </div>
+
+        <!-- ---- Experiment 9 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 9.</span> Analysing and Changing Git History</h3>
+            <p><strong>Task:</strong> Set up a new workspace for Lab 9, initialize a Git repository, create a commit,
+                and use Git commands to view the details of that specific commit, including the author, date, and commit
+                message.</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> To inspect a specific moment in your project's history, Git provides tools to view
+                a commit's metadata (who, when, why) and its exact code changes. The primary command for this is
+                <strong><code>git show</code></strong>, which requires the unique commit ID (SHA-1 hash) to identify
+                which commit to display.
+            </p>
+
+            <div class="note-box"
+                style="margin-top: 1rem; margin-bottom: 1rem; background-color: rgba(52, 152, 219, 0.1); border-left-color: #3498db;">
+                <i class="fa-solid fa-circle-info" style="color: #3498db;"></i>
+                <strong>Note:</strong> You only need the first 4-7 characters of a commit ID (often called the short
+                hash) for Git to recognize it, as long as those characters are unique within your repository.
+            </div>
+
+            <strong>Close the command prompt so that you come back to the main folder</strong>
+
+            <!-- Windows Git Bash Instruction -->
+            <div
+                style="margin: 1rem 0; padding: 0.8rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-left: 4px solid #0078D7; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-brands fa-windows" style="color: #0078D7; font-size: 1.2rem;"></i>
+                <div style="font-size: 0.95rem;">
+                    <strong>Windows Users:</strong> To open your terminal, press the <strong>Windows Key</strong> <i
+                        class="fa-brands fa-windows" style="font-size: 0.8rem;"></i>, type <code>Git Bash</code>, and
+                    press <strong>Enter</strong>.
+                </div>
+            </div>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li><strong>Create a new folder for Lab 9:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            mkdir lab9
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Navigate into the new folder:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            cd lab9
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Initialize the repository:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git init
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Make a base commit:</strong> We need at least one commit in our history to analyze.
+                    <br />
+                    Creating a file, adding it, and committing:
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "Content to analyze" > history_file.txt 
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Added history_file.txt for analysis"
+                        </code>
+                    </div>
+                </li>
+
+                <li><strong>Find the Commit ID:</strong> Run <code>git log</code> to see your repository's history and
+                    locate the hash of the commit you just made.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git log --oneline
+                        </code>
+                    </div>
+                    <em>(Copy the 7-character string that appears at the start of the line).</em>
+                </li>
+
+                <li><strong>View the specific commit details:</strong> Replace <code>&lt;commit-id&gt;</code> with the
+                    actual hash you found in the previous step. This command will output the author, date, message, and
+                    the specific file changes (diff).
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git show &lt;commit-id&gt;
+                        </code>
+                    </div>
+                </li>
+
+                <li><strong>(Optional) View ONLY the metadata (No file diffs):</strong> If you want to see the author,
+                    date, and message without seeing the lines of code that changed, use the log command limited to 1
+                    commit.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git log -1 &lt;commit-id&gt;
+                        </code>
+                    </div>
+                </li>
+
+            </ol>
+
+            <div class="important-note">
+                <strong>Commands for Analysing Commits:</strong>
+                <p>
+                    <strong>
+                        git show &lt;commit-id&gt;
+                    </strong>
+                    <br>
+                    Shows everything: The author, date, full commit message, AND the exact lines of code that were added
+                    or removed (the diff).
+                </p>
+                <p>
+                    <strong>
+                        git log -1 &lt;commit-id&gt;
+                    </strong>
+                    <br>
+                    Shows only the metadata: The author, date, and full commit message. The <code>-1</code> flag tells
+                    Git to limit the output to just one commit.
+                </p>
+                <p>
+                    <strong>
+                        git log --stat &lt;commit-id&gt;
+                    </strong>
+                    <br>
+                    Shows the metadata plus a summary of which files were changed and how many lines were
+                    inserted/deleted (without showing the actual code).
+                </p>
+            </div>
+
+            <!-- 
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_HERE" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Watch the Video Tutorial</span>
+                        <span class="yt-subtitle">Experiment 9 - Analysing Git History</span>
+                    </div>
+                </a>
+            </div>
+             -->
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> You successfully pinpointed a specific commit using its ID and retrieved
+                detailed historical information about who made the change, when it was made, and what exactly was
+                modified.
+            </div>
+        </div>
+
+        <!-- ---- Experiment 10 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 10.</span> Analysing and Changing Git History</h3>
+            <p><strong>Task:</strong> Set up a new workspace for Lab 10, initialize a Git repository, create some
+                commits, and write the command to list all commits made by the author "Pruthviraj" between "2025-01-01"
+                and "2026-12-31".</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> As a project grows, finding specific changes becomes difficult. Git's
+                <code>log</code> command is highly filterable. You can combine flags like <code>--author</code> to
+                search by name and <code>--since</code> / <code>--until</code> (or <code>--after</code> /
+                <code>--before</code>) to filter commits by specific dates.
+            </p>
+
+            <div class="note-box"
+                style="margin-top: 1rem; margin-bottom: 1rem; background-color: rgba(52, 152, 219, 0.1); border-left-color: #3498db;">
+                <i class="fa-solid fa-circle-info" style="color: #3498db;"></i>
+                <strong>Note:</strong> Git log filtering is case-insensitive by default for the author name. The date
+                formats are also flexible (e.g., "YYYY-MM-DD", "2 weeks ago", or "yesterday").
+            </div>
+
+            <strong>Close the command prompt so that you come back to the main folder</strong>
+
+            <!-- Windows Git Bash Instruction -->
+            <div
+                style="margin: 1rem 0; padding: 0.8rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-left: 4px solid #0078D7; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-brands fa-windows" style="color: #0078D7; font-size: 1.2rem;"></i>
+                <div style="font-size: 0.95rem;">
+                    <strong>Windows Users:</strong> To open your terminal, press the <strong>Windows Key</strong> <i
+                        class="fa-brands fa-windows" style="font-size: 0.8rem;"></i>, type <code>Git Bash</code>, and
+                    press <strong>Enter</strong>.
+                </div>
+            </div>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li><strong>Create a new folder for Lab 10:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            mkdir lab10
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Navigate into the new folder:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            cd lab10
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Initialize the repository:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git init
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Create sample commits to filter:</strong> Let's make a few commits so we have data to search
+                    through.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "First log entry" > log.txt
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Commit 1"
+                        </code>
+                    </div>
+
+                    commit 1 is done, same way wll do the commit 2
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "Second log entry" >> log.txt
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Commit 2"
+                        </code>
+                    </div>
+                </li>
+
+                <li>
+                    <p>
+                        Check your user name first.
+                    </p>
+
+                    <div class="code-block no-copy no-copy">
+                        <code>
+                         git config --global user.name
+                        </code>
+
+                    </div>
+                    <br />
+
+                    <strong>Filter commits by Author and Date Range:</strong> Use the combination of author, since, and
+                    until flags to precisely filter your history.
+                    <br />
+                    replace your name here in the quotes
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git log --author="Pruthviraj" --since="2025-01-01" --until="2026-12-31"
+                        </code>
+                    </div>
+                </li>
+
+                <li><strong>(Optional) Make the output easier to read:</strong> When filtering large repositories,
+                    adding <strong>--oneline</strong> makes the output much cleaner.
+                    <br />
+                    replace your name here in the quotes
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git log --author="Pruthviraj" --since="2025-01-01" --until="2026-12-31" --oneline
+                        </code>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="important-note">
+                <strong>Git Log Filtering Flags:</strong>
+                <p>
+                    <strong>
+                        --author="Name"
+                    </strong>
+                    <br>
+                    Filters the commits to only show those where the author matches the specified string.
+                </p>
+                <p>
+                    <strong>
+                        --since="YYYY-MM-DD"
+                    </strong> (or <strong>--after</strong>)
+                    <br>
+                    Shows commits made <em>after</em> the specified date.
+                </p>
+                <p>
+                    <strong>
+                        --until="YYYY-MM-DD"
+                    </strong> (or <strong>--before</strong>)
+                    <br>
+                    Shows commits made <em>before</em> the specified date.
+                </p>
+            </div>
+
+            <!-- 
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_HERE" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Watch the Video Tutorial</span>
+                        <span class="yt-subtitle">Experiment 10 - Filtering Git History</span>
+                    </div>
+                </a>
+            </div>
+             -->
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> You successfully utilized Git's powerful log filtering capabilities to isolate
+                specific commits based on who wrote them and exactly when they were made.
+            </div>
+        </div>
+
+        <!-- ---- Experiment 11 Solution ---- -->
+        <!-- ---- Experiment 11 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 11.</span> Analysing and Changing Git History</h3>
+            <p><strong>Task:</strong> Set up a new workspace for Lab 11, initialize a Git repository, create a series of
+                commits, and write the command to display exactly the last five commits in the repository's history.</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> When working on a project with a long history, typing just <code>git log</code>
+                will display every single commit, which can overwhelm your terminal. Git allows you to limit the output
+                by simply appending a hyphen and a number (e.g., <code>-5</code>) to the log command, instructing it to
+                only retrieve the most recent commits.</p>
+
+            <div class="note-box"
+                style="margin-top: 1rem; margin-bottom: 1rem; background-color: rgba(52, 152, 219, 0.1); border-left-color: #3498db;">
+                <i class="fa-solid fa-circle-info" style="color: #3498db;"></i>
+                <strong>Note:</strong> You can replace the number 5 with any number you want (e.g., <code>-3</code> for
+                the last three commits, or <code>-10</code> for the last ten).
+            </div>
+
+            <strong>Close the command prompt so that you come back to the main folder</strong>
+
+            <!-- Windows Git Bash Instruction -->
+            <div
+                style="margin: 1rem 0; padding: 0.8rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-left: 4px solid #0078D7; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-brands fa-windows" style="color: #0078D7; font-size: 1.2rem;"></i>
+                <div style="font-size: 0.95rem;">
+                    <strong>Windows Users:</strong> To open your terminal, press the <strong>Windows Key</strong> <i
+                        class="fa-brands fa-windows" style="font-size: 0.8rem;"></i>, type <code>Git Bash</code>, and
+                    press <strong>Enter</strong>.
+                </div>
+            </div>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li><strong>Create a new folder for Lab 11:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            mkdir lab11
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Navigate into the new folder:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            cd lab11
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Initialize the repository:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git init
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Create multiple sample commits:</strong> To prove the command works, let's quickly generate
+                    6 distinct commits using a chained command.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "1" > data.txt && git add . && git commit -m "Commit 1"
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "2" >> data.txt && git add . && git commit -m "Commit 2"
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "3" >> data.txt && git add . && git commit -m "Commit 3"
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "4" >> data.txt && git add . && git commit -m "Commit 4"
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "5" >> data.txt && git add . && git commit -m "Commit 5"
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "6" >> data.txt && git add . && git commit -m "Commit 6"
+                        </code>
+                    </div>
+
+                </li>
+
+                <li><strong>Display the last five commits:</strong> Use the numerical limit flag. You should see Commits
+                    2 through 6, but Commit 1 will be hidden.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git log -5
+                        </code>
+                    </div>
+                </li>
+
+                <li><strong>(Optional) Display the last five commits in a cleaner format:</strong> Combine the limit
+                    flag with the oneline flag for a highly readable summary.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git log -5 --oneline
+                        </code>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="important-note">
+                <strong>Git Log Limiting Flags:</strong>
+                <p>
+                    <strong>
+                        git log -5
+                    </strong>
+                    <br>
+                    The standard shorthand to show exactly the 5 most recent commits in detailed format.
+                </p>
+                <p>
+                    <strong>
+                        git log -n 5
+                    </strong>
+                    <br>
+                    The explicit syntax for limiting output. It does exactly the same thing as <code>-5</code>, but some
+                    users find it easier to remember that "n" stands for "number".
+                </p>
+            </div>
+
+            <!-- 
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_HERE" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Watch the Video Tutorial</span>
+                        <span class="yt-subtitle">Experiment 11 - Limiting Git Log Output</span>
+                    </div>
+                </a>
+            </div>
+             -->
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> You successfully generated a repository with extensive history and used output
+                limiters to view only the exact number of recent commits you needed.
+            </div>
+        </div>
+
+        <!-- ---- Experiment 12 Solution ---- -->
+        <!-- ---- Experiment 12 Solution ---- -->
+        <div class="card">
+            <h3><span class="q-num">Experiment 12.</span> Analysing and Changing Git History</h3>
+            <p><strong>Task:</strong> Set up a new workspace for Lab 12, initialize a Git repository, create some
+                commits, find a specific commit ID, and write the command to safely undo the changes introduced by that
+                commit.</p>
+
+            <h4 style="margin-top: 1.2rem;">Solution Steps:</h4>
+            <p style="font-size: 0.95rem; opacity: 0.9; margin-bottom: 1rem;"><strong>Understanding the
+                    process:</strong> When you realize a previous commit broke your code, you need a way to undo it.
+                While you could use <code>git reset</code> to completely erase history, this is dangerous if you have
+                already shared your code with others. The safer, preferred method is
+                <strong><code>git revert</code></strong>. Instead of deleting the bad commit, it creates a <em>brand new
+                    commit</em> that does the exact opposite of the bad one—safely rolling back the changes while
+                preserving the project's timeline.
+            </p>
+
+            <div class="note-box"
+                style="margin-top: 1rem; margin-bottom: 1rem; background-color: rgba(52, 152, 219, 0.1); border-left-color: #3498db;">
+                <i class="fa-solid fa-circle-info" style="color: #3498db;"></i>
+                <strong>Note:</strong> In this lab, we use a placeholder like <code>&lt;commit-id&gt;</code> or
+                <code>abc123</code>. In a real scenario, you must replace this with the actual SHA-1 hash of the commit
+                you wish to undo, which you can find using <code>git log</code>.
+            </div>
+
+            <strong>Close the command prompt so that you come back to the main folder</strong>
+
+            <!-- Windows Git Bash Instruction -->
+            <div
+                style="margin: 1rem 0; padding: 0.8rem 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-left: 4px solid #0078D7; border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-brands fa-windows" style="color: #0078D7; font-size: 1.2rem;"></i>
+                <div style="font-size: 0.95rem;">
+                    <strong>Windows Users:</strong> To open your terminal, press the <strong>Windows Key</strong> <i
+                        class="fa-brands fa-windows" style="font-size: 0.8rem;"></i>, type <code>Git Bash</code>, and
+                    press <strong>Enter</strong>.
+                </div>
+            </div>
+
+            <ol style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 1.6;">
+                <li><strong>Create a new folder for Lab 12:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            mkdir lab12
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Navigate into the new folder:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            cd lab12
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Initialize the repository:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git init
+                        </code>
+                    </div>
+                </li>
+                <li><strong>Create a base commit:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "Good code" > project.txt
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Initial good commit"
+                        </code>
+                    </div>
+                </li>
+
+                <li><strong>Create a "bad" commit that we want to undo:</strong>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            echo "This line breaks everything!" >> project.txt
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git add .
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git commit -m "Added a bug"
+                        </code>
+                    </div>
+                </li>
+
+                <li><strong>Find the ID of the bad commit:</strong> Run the log to see the history. Note down the
+                    7-character hash for the "Added a bug" commit.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git log --oneline
+                        </code>
+                    </div>
+                </li>
+
+                <li><strong>Revert the specific commit:</strong> Replace <code>abc123</code> with the actual hash you
+                    found in step 6. Git will automatically open your default text editor asking you to confirm or edit
+                    the revert message. Save and close the file to complete the revert.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git revert abc123
+                        </code>
+                    </div>
+
+                    <div class="important-note">
+                        <strong>This opens your default editor for commit name</strong> if your editor is buit in git
+                        editor
+                        <p>
+                            press
+                            <strong>
+                                :wq
+                            </strong> to exit the code editor
+                        </p>
+                        <p>
+                            if your code editor is visual-studio-code then just close editor to give the commit message
+                        </p>
+                    </div>
+
+                </li>
+
+                <li><strong>(Optional) Skip the editor:</strong> If you don't want Git to open a text editor and are
+                    happy with the default system-generated revert message, add the <code>--no-edit</code> flag.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git revert abc123 --no-edit
+                        </code>
+                    </div>
+                </li>
+
+                <li><strong>Verify the fix:</strong> Check the contents of your file and view the log. You will see a
+                    new commit added to the top of your history named "Revert 'Added a bug'", and your file will be back
+                    to normal.
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            cat project.txt
+                        </code>
+                    </div>
+                    <div class="code-block no-copy" style="margin: 0.5rem 0;">
+                        <code>
+                            git log --oneline
+                        </code>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="important-note">
+                <strong>Revert vs Reset:</strong>
+                <p>
+                    <strong>
+                        git revert &lt;commit-id&gt;
+                    </strong>
+                    <br>
+                    <strong>(Safe for collaboration)</strong> Creates a new commit that nullifies the changes of the
+                    specified commit. The original bad commit stays in the history for transparency.
+                </p>
+                <p>
+                    <strong>
+                        git reset --hard &lt;commit-id&gt;
+                    </strong>
+                    <br>
+                    <strong>(Dangerous)</strong> Permanently deletes the history back to the specified commit. If you
+                    use this on commits you have already pushed to GitHub, it will cause major conflicts for anyone else
+                    working on the project.
+                </p>
+            </div>
+
+            <!-- 
+            <div class="youtube-card">
+                <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_HERE" class="external-link">
+                    <i class="fa-brands fa-youtube"></i>
+                    <div class="yt-content">
+                        <span class="yt-title">Watch the Video Tutorial</span>
+                        <span class="yt-subtitle">Experiment 12 - Undoing Changes Safely</span>
+                    </div>
+                </a>
+            </div>
+             -->
+
+            <div class="note-box"
+                style="margin-top: 1rem; background-color: rgba(46, 204, 113, 0.1); border-left-color: #2ecc71;">
+                <i class="fa-regular fa-circle-check" style="color: #2ecc71;"></i>
+                <strong>Result:</strong> You successfully utilized <code>git revert</code> to generate an inverse
+                commit, cleanly rolling back an unwanted change while preserving an accurate, non-destructive timeline
+                of the project's history.
+            </div>
+        </div>
+
+        <!-- end of cards -->
+
+    </main>
+
+    <section class="container card pdf-download-section" aria-labelledby="pdf-download-heading">
+        <h2 id="pdf-download-heading">Download this manual</h2>
+        <p>Choose <strong>Save as PDF</strong> in your browser's print dialog to download a copy.</p>
+        <button id="download-manual-pdf" class="button-link" type="button">
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            Download as PDF
+        </button>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer text-white">
+        <div class="container d-flex justify-between">
+            <a href="https://github.com/iamrlohit-engineer" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <p style="color: rgb(0, 0, 0);">&copy; Lohith Raj R</p>
+            </a>
+            <p>Lohith Raj R</p>
+            <p>
+                Made with <i class="fa fa-heart" aria-hidden="true"></i> in Davangere
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
+
+
+<!-- 
+<code\b[^>]*>[\s\S]*?<span\b[^>]*>[\s\S]*?<\/span>[\s\S]*?<\/code>
+-->
